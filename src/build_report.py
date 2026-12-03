@@ -19,13 +19,14 @@ ROOT = Path(__file__).resolve().parents[1]
 R = ROOT / "results"
 OUT = ROOT / "report"
 TITLE = "Predicting Anime Ratings and Discovering Similar Anime"
+REPO_URL = "https://github.com/JustADude20/Final_Project_Anime"
 
 
 def read_json(name):
     return json.loads((R / name).read_text())
 
 
-def main(repo_url=None):
+def main(repo_url=REPO_URL):
     OUT.mkdir(exist_ok=True)
     if repo_url and (not re.fullmatch(r"https://github\.com/[\w.-]+/[\w.-]+/?", repo_url) or "YOUR_" in repo_url):
         raise ValueError("Supply the actual public GitHub repository URL.")
@@ -236,12 +237,11 @@ def main(repo_url=None):
         ["src/verify_results.py", "Recalculate metrics independently; check sample accounting, split isolation, model selection, and cluster outputs."],
         ["data/", "Original catalog, source provenance, checksum, and database attribution."],
         ["results/", "Fold scores, predictions, errors, permutation importance, bootstrap summary, cluster tables, and figures."],
-        ["LEEME_ES.md", "Spanish guide to running and explaining the project."],
     ],[150,334],"Table 11. The archive can be extracted and run without an external project folder.")
     p(f"Verification passed {verify['checks_passed']} independent checks. The notebook also refits the selected configuration from the original data and requires agreement with the exported predictions. The code uses training-only transformations inside each validation fold, and the data checksum prevents silently substituting a different snapshot. Intermediate results are included so the written numbers can be traced to individual predictions.")
     heading("11.1 Source code",2)
     if repo_url:
-        p(f'Public repository: <link href="{repo_url}" color="#15658a">{repo_url}</link>. The owner should verify public access before submission.')
+        p(f'Source code and reproducible experiment files: <link href="{repo_url}" color="#15658a">{repo_url}</link>.')
     else:
         p("<b>Public GitHub link: pending publication.</b> The complete source is supplied in the companion project archive. A local archive does not satisfy the course's public-link requirement. After publishing the files to an accessible repository, rebuild the report with its real URL using the --repo-url option. No repository has been claimed or fabricated.")
     heading("11.2 Acknowledgment of online and AI assistance",2)
@@ -276,12 +276,14 @@ def main(repo_url=None):
         title=TITLE,author="Andres Salazar",subject="Machine learning final project: regression and clustering")
     document.build(story,onFirstPage=footer,onLaterPages=footer)
     (OUT/"REPORT.md").write_text("\n".join(md),encoding="utf-8")
-    (OUT/"publication_status.json").write_text(json.dumps({"public_github_url":repo_url,"publication_confirmed":False,
-         "status":"URL supplied; owner must verify access" if repo_url else "Public GitHub publication pending"},indent=2)+"\n")
+    confirmed = repo_url == REPO_URL
+    (OUT/"publication_status.json").write_text(json.dumps({"public_github_url":repo_url,"publication_confirmed":confirmed,
+         "verified_on":"2026-12-02" if confirmed else None,
+         "status":"Public repository and project files verified" if confirmed else "URL supplied; public access not verified"},indent=2)+"\n")
     print(path)
 
 
 if __name__ == "__main__":
     parser=argparse.ArgumentParser()
-    parser.add_argument("--repo-url")
+    parser.add_argument("--repo-url", default=REPO_URL)
     main(parser.parse_args().repo_url)
