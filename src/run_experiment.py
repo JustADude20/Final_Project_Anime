@@ -2,6 +2,7 @@
 
 Run from any directory: python src/run_experiment.py
 The release-year holdout evaluates transfer to newer titles, not an as-of-time forecast.
+AI-assisted implementation and execution; see ../AI_USE.md for attribution.
 """
 from __future__ import annotations
 

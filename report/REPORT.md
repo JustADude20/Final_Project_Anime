@@ -2,11 +2,17 @@
 
 **Andres Salazar**
 
-Machine Learning Final Project · Fall 2026 · 2 December 2026
+ITCS 3156-091: Introduction to Machine Learning
+
+Dr. Li Yang · University of North Carolina at Charlotte
+
+Fall 2026 · 2 December 2026
 
 ### Abstract
 
 This project studies whether anime metadata can estimate community ratings and reveal groups of similar titles. A verified 2023 catalog provides 15,684 scored titles with usable release years and eight source predictors. Three release-year validation folds compare Ridge regression, random forests, and histogram gradient boosting with a training-mean baseline. On 2,187 held-out titles released in 2020–2023, gradient boosting achieves MAE 0.514, RMSE 0.662, and R-squared 0.351. Its RMSE is 25.4% lower than the baseline. A separate content analysis selects eight K-means clusters, but a silhouette of 0.214 and sensitivity to initialization limit their interpretation. The study evaluates historical snapshot ratings, not a verified pre-release forecasting system or a personalized recommender.
+
+AI-assisted implementation and report preparation are disclosed in Section 13 ("Anime Ratings and Clustering Project Assistance").
 
 ## 1. Introduction and Data
 
@@ -14,7 +20,7 @@ Anime is a useful setting for comparing prediction and similarity: two titles ca
 
 ### 1.1 Dataset and unit of analysis
 
-Each observation is an anime catalog entry, which may represent a television series, film, original video animation (OVA), original net animation (ONA), special, or music entry. The data are Sajid's Anime Dataset 2023, version 5, updated 28 July 2023 on Kaggle. The creator describes collecting MyAnimeList records through Jikan. The original 24-column CSV, source attribution, and SHA-256 checksum are bundled for reproducibility (Sajid, Anime Dataset 2023; Sajid, anime_dataset_generator).
+Each observation is an anime catalog entry, which may represent a television series, film, original video animation (OVA), original net animation (ONA), special, or music entry. The data are Sajid's *Anime Dataset 2023*, version 5, updated 28 July 2023 on Kaggle. The creator describes collecting MyAnimeList records through Jikan. The original 24-column CSV, source attribution, and SHA-256 checksum are bundled for reproducibility (Sajid, *Anime Dataset 2023*; Sajid, *anime_dataset_generator*).
 
 | Audit step | Titles |
 | --- | --- |
@@ -29,11 +35,11 @@ Table 1. No duplicate anime identifiers were found. Missing target scores are ex
 
 ### 1.2 Target and interpretation
 
-The target is Score, the community's aggregate rating in the snapshot, on a 1–10 scale. The source field Rating is instead an age/content classification and is treated as a categorical predictor. Scores, episode totals, and studio metadata are all historical snapshot values. They are not today's ratings or guaranteed pre-release information.
+The target is **Score**, the community's aggregate rating in the snapshot, on a 1–10 scale. The source field **Rating** is instead an age/content classification and is treated as a categorical predictor. Scores, episode totals, and studio metadata are all historical snapshot values. They are not today's ratings or guaranteed pre-release information.
 
 The analyzed sample exceeds the assignment's approximate 10,000-observation minimum and uses eight source features, exceeding its five-feature minimum. Restricting the sample to already-scored titles may underrepresent obscure, new, and sparsely evaluated anime. This selection bias applies to both parts of the project.
 
-Kaggle identifies the database license as Open Database and the contents license as Database Contents. The bundle preserves ODbL 1.0 / DbCL 1.0 attribution and license links; the creator's code license is separate (Open Data Commons).
+Kaggle identifies the database license as Open Database and the contents license as Database Contents. The bundle preserves ODbL 1.0 / DbCL 1.0 attribution and license links; the creator's code license is separate (Open Data Commons, "Open Database License"; "Database Contents License").
 
 ## 2. Exploratory Data Analysis
 
@@ -214,7 +220,7 @@ Table 9. Labels summarize dominant development tags; they are not manually suppl
 
 The first two principal components retain only 23.2% of feature variance, so apparent overlap or distance on the page is an incomplete picture (scikit-learn developers, "PCA"). Group 4 contains unknown genres rather than a coherent storytelling category. That is a preprocessing artifact: the shared missingness indicator is enough to create a group. Cluster numbers are arbitrary and do not indicate quality.
 
-## 10. Similarity Examples and Conclusions
+## 10. Similarity Examples
 
 To illustrate local similarity, the project finds the five closest titles within each anchor's assigned cluster using the full weighted feature space. Self-matches are removed. Three examples per anchor appear below; the complete output is in similar_anime.csv. Community scores are displayed for context and never enter the distance calculation.
 
@@ -234,21 +240,30 @@ Table 10. Smaller distances indicate greater metadata similarity under the chose
 
 Naruto is near Bleach and Naruto: Shippuuden; Jujutsu Kaisen is near Kimetsu no Yaiba and Chainsaw Man in the complete output. These examples are plausible content matches, but same-franchise entries are allowed, and no human relevance study was conducted. One Piece has an unknown episode count in the original snapshot; replacing it with a training median distorts its length representation and contributes to less convincing neighbors. Similarity should therefore be inspected rather than treated as a guaranteed recommendation.
 
-### 10.1 Conclusions and what was learned
+## 11. Conclusions and Lessons Learned
 
 The strongest tested predictor is gradient boosting, which improves substantially over the constant baseline but still underestimates highly rated titles. Genre and format metadata can support an exploratory catalog map, yet missingness and initialization affect the groups. Prediction quality, cluster separation, and personalized recommendation quality are different questions and require different evidence.
 
-### 10.2 Improvements for a new experiment
+### 11.1 Lessons supported by the analysis
+
+**1. Preprocessing belongs inside validation.** Imputation values, scaling parameters, and categorical vocabularies are learned from the training portion of each fold. This prevents validation information from influencing the fitted representation. Excluding score-derived rank also avoids supplying information closely tied to the answer. These choices are part of the evaluation design, not optional cleanup after fitting.
+
+**2. Model scores require a baseline and error analysis.** The selected model's MAE of 0.514 is an average error in rating points; its R-squared of 0.351 is not classification accuracy. A better average RMSE than the baseline does not imply accurate predictions for every title. The large errors at the high and low ends of the rating scale show why subgroup diagnostics matter.
+
+**3. Similarity is not evidence of personal preference.** K-means groups titles under an explicitly chosen metadata representation. A silhouette of 0.214, sensitivity to initialization, and a missing-genre cluster limit claims about natural categories. A two-dimensional PCA plot retains only 23.2% of feature variance. Neither the clusters nor the plot establish that a particular viewer will enjoy a title.
+
+### 11.2 Improvements for a new experiment
 
 A stronger follow-up would collect time-stamped metadata snapshots, reserve franchise-disjoint evaluation groups, and compare synopsis embeddings with the present content features. For similarity, missing episode counts could be handled with a distance that ignores unavailable fields, and relevance could be evaluated with human judgments. Alternative k ranges and distance weights require a new, explicitly separate evaluation. The present holdout should not be reused indefinitely for selecting these improvements.
 
-## 11. Reproducibility and Acknowledgment
+## 12. Reproducibility and Source Code
 
 The executed environment uses Python 3.12.16, NumPy 2.3.5, pandas 2.2.3, scikit-learn 1.8.0, and Matplotlib 3.10.8. Seed 42 controls model initialization and sampled visualizations. The main experiment completed in 85.8 seconds in the execution environment; runtime will differ on other computers. Requirements files specify the analyzed software versions.
 
 | Artifact | Purpose |
 | --- | --- |
 | analysis.ipynb | Executed walkthrough, including an independent fresh fit that reproduces the selected test predictions. |
+| AI_USE.md | AI contributions, cited online sources, execution provenance, and responsibilities. |
 | src/run_experiment.py | Original-data verification, preprocessing, all tuning fits, test evaluation, clustering, and seven figures. |
 | src/verify_results.py | Recalculate metrics independently; check sample accounting, split isolation, model selection, and cluster outputs. |
 | data/ | Original catalog, source provenance, checksum, and database attribution. |
@@ -256,38 +271,56 @@ The executed environment uses Python 3.12.16, NumPy 2.3.5, pandas 2.2.3, scikit-
 
 Table 11. The archive can be extracted and run without an external project folder.
 
-Verification passed 35 independent checks. The notebook also refits the selected configuration from the original data and requires agreement with the exported predictions. The code uses training-only transformations inside each validation fold, and the data checksum prevents silently substituting a different snapshot. Intermediate results are included so the written numbers can be traced to individual predictions.
+Verification passed 35 consistency checks using separately calculated metrics and structural assertions. The checker was also AI-assisted; this is not an independent human audit. The notebook refits the selected configuration from the original data and requires agreement with the exported predictions. Training-only transformations and the original-data checksum support reproducibility. Intermediate results let readers trace written metrics to individual predictions.
 
-### 11.1 Source code
+The reported execution occurred in the assistant's computing environment. It is not represented as a separate execution by the student on a personal computer.
 
-Source code and reproducible experiment files: https://github.com/JustADude20/Final_Project_Anime.
+### 12.1 Source code
 
-### 11.2 Acknowledgment of online and AI assistance
+Source code and reproducible experiment files: [https://github.com/JustADude20/Final_Project_Anime](https://github.com/JustADude20/Final_Project_Anime).
 
-Sajid's public dataset and collection description provided the data provenance. Official scikit-learn documentation and Breiman's paper informed the algorithm explanations. ChatGPT assisted with topic development, source verification, experiment design, code generation and execution, figures, result interpretation, verification, and report writing. The reported metrics come from executed code, not illustrative or invented values. Andres Salazar should review the code and conclusions, verify the public repository link, and follow the course's disclosure and submission requirements.
+## 13. Acknowledgment of Online and AI Assistance
+
+The author acknowledges the use of ChatGPT in the preparation or completion of this assignment. ChatGPT was used in the following ways: brainstorming, public-source research, experiment design, Python code generation and debugging, execution in the assistant's computing environment, visualization, result checking, interpretation, report drafting and revision, and citation formatting ("Anime Ratings and Clustering Project Assistance").
+
+### 13.1 Extent of AI-generated material
+
+ChatGPT produced substantial portions of the implementation and written analysis, including the experiment and checking scripts, notebook explanations, figures generated by Python, and report prose. The assistance was broader than grammatical correction. The student's requests established the anime topic, the combined prediction and clustering goals, and the intermediate difficulty. The saved outputs were produced by actual program execution on the cited catalog.
+
+### 13.2 Online sources and software
+
+Sajid's public dataset supplies the observations, and the collection repository documents their provenance; no independent data-collection claim is made (Sajid, *Anime Dataset 2023*; *anime_dataset_generator*). Official scikit-learn documentation and Breiman's paper support the algorithm explanations and are cited where used. The project uses scikit-learn estimators; NumPy, pandas, and Matplotlib support computation and plots. ReportLab builds the PDF, while notebook tools provide the executed walkthrough.
+
+### 13.3 Responsibility and citation record
+
+The student remains responsible for checking the accuracy and attribution of the submitted material and for understanding and explaining its methods and conclusions. The lessons in Section 11 describe what the experiment demonstrates; they do not claim unrecorded personal study or independent student execution. No data or results were altered to make performance appear better.
+
+The AI reference describes multiple project requests, not a verbatim prompt. The precise model version for the original generation was not retained in the project files; this revision used GPT-6. The general tool URL identifies the service, not a public conversation transcript. Further contribution details are in AI_USE.md.
 
 ## Works Cited
 
-Breiman, Leo. “Random Forests.” Machine Learning, vol. 45, 2001, pp. 5–32. https://doi.org/10.1023/A:1010933404324. Accessed 2 Dec. 2026.
+“Anime Ratings and Clustering Project Assistance.” *ChatGPT*, OpenAI, 2 Dec. 2026, [https://chatgpt.com/](https://chatgpt.com/). Accessed 2 Dec. 2026.
 
-Open Data Commons. “Database Contents License (DbCL) v1.0.” Open Knowledge Foundation. https://opendatacommons.org/licenses/dbcl/1-0/. Accessed 2 Dec. 2026.
+Breiman, Leo. “Random Forests.” *Machine Learning*, vol. 45, no. 1, 2001, pp. 5–32, [https://doi.org/10.1023/A:1010933404324](https://doi.org/10.1023/A:1010933404324). Accessed 2 Dec. 2026.
 
-Open Data Commons. “Open Database License (ODbL) v1.0.” Open Knowledge Foundation. https://opendatacommons.org/licenses/odbl/1-0/. Accessed 2 Dec. 2026.
+Open Data Commons. “Database Contents License (DbCL) v1.0.” *Open Knowledge Foundation*, [https://opendatacommons.org/licenses/dbcl/1-0/](https://opendatacommons.org/licenses/dbcl/1-0/). Accessed 2 Dec. 2026.
 
-Sajid. Anime Dataset 2023. Version 5, Kaggle, 28 July 2023. https://www.kaggle.com/datasets/dbdmobile/myanimelist-dataset. Accessed 2 Dec. 2026.
+Open Data Commons. “Open Database License (ODbL) v1.0.” *Open Knowledge Foundation*, [https://opendatacommons.org/licenses/odbl/1-0/](https://opendatacommons.org/licenses/odbl/1-0/). Accessed 2 Dec. 2026.
 
-Sajid. anime_dataset_generator. GitHub. https://github.com/Sajid030/anime_dataset_generator. Accessed 2 Dec. 2026.
+Sajid. *Anime Dataset 2023*. Version 5, *Kaggle*, 28 July 2023, [https://www.kaggle.com/datasets/dbdmobile/myanimelist-dataset](https://www.kaggle.com/datasets/dbdmobile/myanimelist-dataset). Accessed 2 Dec. 2026.
 
-scikit-learn developers. “HistGradientBoostingRegressor.” scikit-learn 1.8 Documentation. https://scikit-learn.org/1.8/modules/generated/sklearn.ensemble.HistGradientBoostingRegressor.html. Accessed 2 Dec. 2026.
+Sajid. *anime_dataset_generator*. *GitHub*, [https://github.com/Sajid030/anime_dataset_generator](https://github.com/Sajid030/anime_dataset_generator). Accessed 2 Dec. 2026.
 
-scikit-learn developers. “KMeans.” scikit-learn 1.8 Documentation. https://scikit-learn.org/1.8/modules/generated/sklearn.cluster.KMeans.html. Accessed 2 Dec. 2026.
+scikit-learn developers. “HistGradientBoostingRegressor.” *scikit-learn 1.8 Documentation*, [https://scikit-learn.org/1.8/modules/generated/sklearn.ensemble.HistGradientBoostingRegressor.html](https://scikit-learn.org/1.8/modules/generated/sklearn.ensemble.HistGradientBoostingRegressor.html). Accessed 2 Dec. 2026.
 
-scikit-learn developers. “PCA.” scikit-learn 1.8 Documentation. https://scikit-learn.org/1.8/modules/generated/sklearn.decomposition.PCA.html. Accessed 2 Dec. 2026.
+scikit-learn developers. “KMeans.” *scikit-learn 1.8 Documentation*, [https://scikit-learn.org/1.8/modules/generated/sklearn.cluster.KMeans.html](https://scikit-learn.org/1.8/modules/generated/sklearn.cluster.KMeans.html). Accessed 2 Dec. 2026.
 
-scikit-learn developers. “Permutation Feature Importance.” scikit-learn 1.8 Documentation. https://scikit-learn.org/1.8/modules/permutation_importance.html. Accessed 2 Dec. 2026.
+scikit-learn developers. “PCA.” *scikit-learn 1.8 Documentation*, [https://scikit-learn.org/1.8/modules/generated/sklearn.decomposition.PCA.html](https://scikit-learn.org/1.8/modules/generated/sklearn.decomposition.PCA.html). Accessed 2 Dec. 2026.
 
-scikit-learn developers. “RandomForestRegressor.” scikit-learn 1.8 Documentation. https://scikit-learn.org/1.8/modules/generated/sklearn.ensemble.RandomForestRegressor.html. Accessed 2 Dec. 2026.
+scikit-learn developers. “Permutation Feature Importance.” *scikit-learn 1.8 Documentation*, [https://scikit-learn.org/1.8/modules/permutation_importance.html](https://scikit-learn.org/1.8/modules/permutation_importance.html). Accessed 2 Dec. 2026.
 
-scikit-learn developers. “Ridge.” scikit-learn 1.8 Documentation. https://scikit-learn.org/1.8/modules/generated/sklearn.linear_model.Ridge.html. Accessed 2 Dec. 2026.
+scikit-learn developers. “RandomForestRegressor.” *scikit-learn 1.8 Documentation*, [https://scikit-learn.org/1.8/modules/generated/sklearn.ensemble.RandomForestRegressor.html](https://scikit-learn.org/1.8/modules/generated/sklearn.ensemble.RandomForestRegressor.html). Accessed 2 Dec. 2026.
 
-scikit-learn developers. “silhouette_score.” scikit-learn 1.8 Documentation. https://scikit-learn.org/1.8/modules/generated/sklearn.metrics.silhouette_score.html. Accessed 2 Dec. 2026.
+scikit-learn developers. “Ridge.” *scikit-learn 1.8 Documentation*, [https://scikit-learn.org/1.8/modules/generated/sklearn.linear_model.Ridge.html](https://scikit-learn.org/1.8/modules/generated/sklearn.linear_model.Ridge.html). Accessed 2 Dec. 2026.
+
+scikit-learn developers. “silhouette_score.” *scikit-learn 1.8 Documentation*, [https://scikit-learn.org/1.8/modules/generated/sklearn.metrics.silhouette_score.html](https://scikit-learn.org/1.8/modules/generated/sklearn.metrics.silhouette_score.html). Accessed 2 Dec. 2026.

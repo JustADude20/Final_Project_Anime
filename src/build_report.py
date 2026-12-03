@@ -1,4 +1,7 @@
-"""Build a paginated English PDF and editable Markdown from executed results."""
+"""Build an English PDF and editable Markdown from executed results.
+
+AI-assisted document generation; see ../AI_USE.md for attribution.
+"""
 import argparse
 import html
 import json
@@ -61,13 +64,18 @@ def main(repo_url=REPO_URL):
         "h2": ParagraphStyle("h2", fontName="Body-Bold", fontSize=12.4, leading=15, spaceBefore=6, spaceAfter=6, textColor=ink, keepWithNext=True),
         "cell": ParagraphStyle("cell", fontName="Body", fontSize=9.2, leading=11.4),
         "headcell": ParagraphStyle("headcell", fontName="Body-Bold", fontSize=9.2, leading=11.4, textColor=colors.white),
-        "ref": ParagraphStyle("ref", fontName="Body", fontSize=10.1, leading=13.2, leftIndent=17, firstLineIndent=-17, spaceAfter=10, splitLongWords=True),
+        "ref": ParagraphStyle("ref", fontName="Body", fontSize=10.1, leading=20.2, leftIndent=36, firstLineIndent=-36, spaceAfter=0, splitLongWords=True),
     }
     story = []
-    md = [f"# {TITLE}\n\n**Andres Salazar**\n\nMachine Learning Final Project · Fall 2026 · 2 December 2026\n"]
+    md = [f"# {TITLE}\n\n**Andres Salazar**\n\nITCS 3156-091: Introduction to Machine Learning\n\nDr. Li Yang · University of North Carolina at Charlotte\n\nFall 2026 · 2 December 2026\n"]
     def clean(text): return re.sub(r"<[^>]+>", "", html.unescape(str(text)))
+    def markdown_text(text):
+        text = re.sub(r'<link href="([^"]+)"[^>]*>(.*?)</link>', r'[\2](\1)', str(text))
+        text = re.sub(r"<i>(.*?)</i>", r"*\1*", text)
+        text = re.sub(r"<b>(.*?)</b>", r"**\1**", text)
+        return clean(text)
     def p(text, kind="body"):
-        story.append(Paragraph(text, styles[kind])); md.append(clean(text)+"\n")
+        story.append(Paragraph(text, styles[kind])); md.append(markdown_text(text)+"\n")
     def heading(text, level=1):
         p(text, "h1" if level == 1 else "h2"); md[-1] = "#"*(level+1)+" "+md[-1]
     def page(text): story.append(PageBreak()); heading(text)
@@ -90,14 +98,15 @@ def main(repo_url=REPO_URL):
         md.append(f"![{caption}](../results/figures/{name})\n");p(caption,"caption")
 
     # 1 — Cover and abstract.
-    story.append(Spacer(1,68))
+    story.append(Spacer(1,42))
     story.append(Paragraph(TITLE,ParagraphStyle("cover",fontName="Body-Bold",fontSize=28,leading=33,alignment=TA_CENTER,textColor=ink,spaceAfter=20)))
     story.append(Paragraph("A Metadata-Based Regression and Clustering Study",ParagraphStyle("subtitle",fontName="Body",fontSize=16,leading=20,alignment=TA_CENTER,spaceAfter=32)))
     story.append(Paragraph("Andres Salazar",ParagraphStyle("author",fontName="Body-Bold",fontSize=16,alignment=TA_CENTER,spaceAfter=14)))
-    story.append(Paragraph("Machine Learning Final Project<br/>Fall 2026<br/>2 December 2026",ParagraphStyle("meta",fontName="Body",fontSize=12,leading=19,alignment=TA_CENTER)))
-    story.append(Spacer(1,35));heading("Abstract",2)
+    story.append(Paragraph("ITCS 3156-091: Introduction to Machine Learning<br/>Dr. Li Yang<br/>University of North Carolina at Charlotte<br/>Fall 2026 | 2 December 2026",ParagraphStyle("meta",fontName="Body",fontSize=12,leading=19,alignment=TA_CENTER)))
+    story.append(Spacer(1,24));heading("Abstract",2)
     p(f"This project studies whether anime metadata can estimate community ratings and reveal groups of similar titles. A verified 2023 catalog provides {a['analysis_rows']:,} scored titles with usable release years and eight source predictors. Three release-year validation folds compare Ridge regression, random forests, and histogram gradient boosting with a training-mean baseline. On {a['test_rows']:,} held-out titles released in 2020–2023, gradient boosting achieves MAE {best.MAE:.3f}, RMSE {best.RMSE:.3f}, and R-squared {best.R2:.3f}. Its RMSE is {reduction:.1f}% lower than the baseline. A separate content analysis selects eight K-means clusters, but a silhouette of {cl['selected_silhouette']:.3f} and sensitivity to initialization limit their interpretation. The study evaluates historical snapshot ratings, not a verified pre-release forecasting system or a personalized recommender.")
     if not repo_url: p("Review copy: the public GitHub repository link remains to be added before submission.","small")
+    p('AI-assisted implementation and report preparation are disclosed in Section 13 ("Anime Ratings and Clustering Project Assistance").', "small")
 
     # 2 — Motivation and data.
     page("1. Introduction and Data")
@@ -115,7 +124,7 @@ def main(repo_url=REPO_URL):
     heading("1.2 Target and interpretation",2)
     p("The target is <b>Score</b>, the community's aggregate rating in the snapshot, on a 1–10 scale. The source field <b>Rating</b> is instead an age/content classification and is treated as a categorical predictor. Scores, episode totals, and studio metadata are all historical snapshot values. They are not today's ratings or guaranteed pre-release information.")
     p("The analyzed sample exceeds the assignment's approximate 10,000-observation minimum and uses eight source features, exceeding its five-feature minimum. Restricting the sample to already-scored titles may underrepresent obscure, new, and sparsely evaluated anime. This selection bias applies to both parts of the project.")
-    p("Kaggle identifies the database license as Open Database and the contents license as Database Contents. The bundle preserves ODbL 1.0 / DbCL 1.0 attribution and license links; the creator's code license is separate (Open Data Commons).","small")
+    p('Kaggle identifies the database license as Open Database and the contents license as Database Contents. The bundle preserves ODbL 1.0 / DbCL 1.0 attribution and license links; the creator\'s code license is separate (Open Data Commons, "Open Database License"; "Database Contents License").',"small")
 
     # 3 — Development EDA.
     page("2. Exploratory Data Analysis")
@@ -214,7 +223,7 @@ def main(repo_url=REPO_URL):
     p(f"The first two principal components retain only {sum(cl['pca_explained_variance_ratio']):.1%} of feature variance, so apparent overlap or distance on the page is an incomplete picture (scikit-learn developers, \"PCA\"). Group 4 contains unknown genres rather than a coherent storytelling category. That is a preprocessing artifact: the shared missingness indicator is enough to create a group. Cluster numbers are arbitrary and do not indicate quality.")
 
     # 11 — Examples and lessons.
-    page("10. Similarity Examples and Conclusions")
+    page("10. Similarity Examples")
     p("To illustrate local similarity, the project finds the five closest titles within each anchor's assigned cluster using the full weighted feature space. Self-matches are removed. Three examples per anchor appear below; the complete output is in similar_anime.csv. Community scores are displayed for context and never enter the distance calculation.")
     rows=[]
     for anchor_id in (20,40748,21):
@@ -223,45 +232,59 @@ def main(repo_url=REPO_URL):
             rows.append([html.escape(row.anchor),html.escape(row.neighbor.replace("☆", "-")),f"{row.distance:.3f}",f"{row.score:.2f}"])
     table(["Anchor", "Nearby catalog title", "Distance", "2023 score"],rows,[98,245,66,75],"Table 10. Smaller distances indicate greater metadata similarity under the chosen weighting; they are not probabilities or predicted enjoyment.")
     p("Naruto is near Bleach and Naruto: Shippuuden; Jujutsu Kaisen is near Kimetsu no Yaiba and Chainsaw Man in the complete output. These examples are plausible content matches, but same-franchise entries are allowed, and no human relevance study was conducted. One Piece has an unknown episode count in the original snapshot; replacing it with a training median distorts its length representation and contributes to less convincing neighbors. Similarity should therefore be inspected rather than treated as a guaranteed recommendation.")
-    heading("10.1 Conclusions and what was learned",2)
+    page("11. Conclusions and Lessons Learned")
     p("The strongest tested predictor is gradient boosting, which improves substantially over the constant baseline but still underestimates highly rated titles. Genre and format metadata can support an exploratory catalog map, yet missingness and initialization affect the groups. Prediction quality, cluster separation, and personalized recommendation quality are different questions and require different evidence.")
-    heading("10.2 Improvements for a new experiment",2)
+    heading("11.1 Lessons supported by the analysis",2)
+    p("<b>1. Preprocessing belongs inside validation.</b> Imputation values, scaling parameters, and categorical vocabularies are learned from the training portion of each fold. This prevents validation information from influencing the fitted representation. Excluding score-derived rank also avoids supplying information closely tied to the answer. These choices are part of the evaluation design, not optional cleanup after fitting.")
+    p(f"<b>2. Model scores require a baseline and error analysis.</b> The selected model's MAE of {best.MAE:.3f} is an average error in rating points; its R-squared of {best.R2:.3f} is not classification accuracy. A better average RMSE than the baseline does not imply accurate predictions for every title. The large errors at the high and low ends of the rating scale show why subgroup diagnostics matter.")
+    p(f"<b>3. Similarity is not evidence of personal preference.</b> K-means groups titles under an explicitly chosen metadata representation. A silhouette of {cl['selected_silhouette']:.3f}, sensitivity to initialization, and a missing-genre cluster limit claims about natural categories. A two-dimensional PCA plot retains only {100*sum(cl['pca_explained_variance_ratio']):.1f}% of feature variance. Neither the clusters nor the plot establish that a particular viewer will enjoy a title.")
+    heading("11.2 Improvements for a new experiment",2)
     p("A stronger follow-up would collect time-stamped metadata snapshots, reserve franchise-disjoint evaluation groups, and compare synopsis embeddings with the present content features. For similarity, missing episode counts could be handled with a distance that ignores unavailable fields, and relevance could be evaluated with human judgments. Alternative k ranges and distance weights require a new, explicitly separate evaluation. The present holdout should not be reused indefinitely for selecting these improvements.")
 
-    # 12 — Reproducibility, source-code status, and disclosure.
-    page("11. Reproducibility and Acknowledgment")
+    # Reproducibility and source-code status.
+    page("12. Reproducibility and Source Code")
     p(f"The executed environment uses Python {execution['python']}, NumPy {execution['numpy']}, pandas {execution['pandas']}, scikit-learn {execution['scikit_learn']}, and Matplotlib {execution['matplotlib']}. Seed 42 controls model initialization and sampled visualizations. The main experiment completed in {execution['runtime_seconds']:.1f} seconds in the execution environment; runtime will differ on other computers. Requirements files specify the analyzed software versions.")
     table(["Artifact", "Purpose"],[
         ["analysis.ipynb", "Executed walkthrough, including an independent fresh fit that reproduces the selected test predictions."],
+        ["AI_USE.md", "AI contributions, cited online sources, execution provenance, and responsibilities."],
         ["src/run_experiment.py", "Original-data verification, preprocessing, all tuning fits, test evaluation, clustering, and seven figures."],
         ["src/verify_results.py", "Recalculate metrics independently; check sample accounting, split isolation, model selection, and cluster outputs."],
         ["data/", "Original catalog, source provenance, checksum, and database attribution."],
         ["results/", "Fold scores, predictions, errors, permutation importance, bootstrap summary, cluster tables, and figures."],
     ],[150,334],"Table 11. The archive can be extracted and run without an external project folder.")
-    p(f"Verification passed {verify['checks_passed']} independent checks. The notebook also refits the selected configuration from the original data and requires agreement with the exported predictions. The code uses training-only transformations inside each validation fold, and the data checksum prevents silently substituting a different snapshot. Intermediate results are included so the written numbers can be traced to individual predictions.")
-    heading("11.1 Source code",2)
+    p(f"Verification passed {verify['checks_passed']} consistency checks using separately calculated metrics and structural assertions. The checker was also AI-assisted; this is not an independent human audit. The notebook refits the selected configuration from the original data and requires agreement with the exported predictions. Training-only transformations and the original-data checksum support reproducibility. Intermediate results let readers trace written metrics to individual predictions.")
+    p("The reported execution occurred in the assistant's computing environment. It is not represented as a separate execution by the student on a personal computer.", "small")
+    heading("12.1 Source code",2)
     if repo_url:
         p(f'Source code and reproducible experiment files: <link href="{repo_url}" color="#15658a">{repo_url}</link>.')
     else:
         p("<b>Public GitHub link: pending publication.</b> The complete source is supplied in the companion project archive. A local archive does not satisfy the course's public-link requirement. After publishing the files to an accessible repository, rebuild the report with its real URL using the --repo-url option. No repository has been claimed or fabricated.")
-    heading("11.2 Acknowledgment of online and AI assistance",2)
-    p("Sajid's public dataset and collection description provided the data provenance. Official scikit-learn documentation and Breiman's paper informed the algorithm explanations. ChatGPT assisted with topic development, source verification, experiment design, code generation and execution, figures, result interpretation, verification, and report writing. The reported metrics come from executed code, not illustrative or invented values. Andres Salazar should review the code and conclusions, verify the public repository link, and follow the course's disclosure and submission requirements.")
+    page("13. Acknowledgment of Online and AI Assistance")
+    p('The author acknowledges the use of ChatGPT in the preparation or completion of this assignment. ChatGPT was used in the following ways: brainstorming, public-source research, experiment design, Python code generation and debugging, execution in the assistant\'s computing environment, visualization, result checking, interpretation, report drafting and revision, and citation formatting ("Anime Ratings and Clustering Project Assistance").')
+    heading("13.1 Extent of AI-generated material",2)
+    p("ChatGPT produced substantial portions of the implementation and written analysis, including the experiment and checking scripts, notebook explanations, figures generated by Python, and report prose. The assistance was broader than grammatical correction. The student's requests established the anime topic, the combined prediction and clustering goals, and the intermediate difficulty. The saved outputs were produced by actual program execution on the cited catalog.")
+    heading("13.2 Online sources and software",2)
+    p('Sajid\'s public dataset supplies the observations, and the collection repository documents their provenance; no independent data-collection claim is made (Sajid, <i>Anime Dataset 2023</i>; <i>anime_dataset_generator</i>). Official scikit-learn documentation and Breiman\'s paper support the algorithm explanations and are cited where used. The project uses scikit-learn estimators; NumPy, pandas, and Matplotlib support computation and plots. ReportLab builds the PDF, while notebook tools provide the executed walkthrough.')
+    heading("13.3 Responsibility and citation record",2)
+    p("The student remains responsible for checking the accuracy and attribution of the submitted material and for understanding and explaining its methods and conclusions. The lessons in Section 11 describe what the experiment demonstrates; they do not claim unrecorded personal study or independent student execution. No data or results were altered to make performance appear better.")
+    p("The AI reference describes multiple project requests, not a verbatim prompt. The precise model version for the original generation was not retained in the project files; this revision used GPT-6. The general tool URL identifies the service, not a public conversation transcript. Further contribution details are in AI_USE.md.", "small")
 
     # 13 — MLA-style references.
     page("Works Cited")
     references = [
-        ('Breiman, Leo. “Random Forests.” <i>Machine Learning</i>, vol. 45, 2001, pp. 5–32.', 'https://doi.org/10.1023/A:1010933404324'),
-        ('Open Data Commons. “Database Contents License (DbCL) v1.0.” <i>Open Knowledge Foundation</i>.', 'https://opendatacommons.org/licenses/dbcl/1-0/'),
-        ('Open Data Commons. “Open Database License (ODbL) v1.0.” <i>Open Knowledge Foundation</i>.', 'https://opendatacommons.org/licenses/odbl/1-0/'),
-        ('Sajid. <i>Anime Dataset 2023</i>. Version 5, <i>Kaggle</i>, 28 July 2023.', 'https://www.kaggle.com/datasets/dbdmobile/myanimelist-dataset'),
-        ('Sajid. <i>anime_dataset_generator</i>. <i>GitHub</i>.', 'https://github.com/Sajid030/anime_dataset_generator'),
-        ('scikit-learn developers. “HistGradientBoostingRegressor.” <i>scikit-learn 1.8 Documentation</i>.', 'https://scikit-learn.org/1.8/modules/generated/sklearn.ensemble.HistGradientBoostingRegressor.html'),
-        ('scikit-learn developers. “KMeans.” <i>scikit-learn 1.8 Documentation</i>.', 'https://scikit-learn.org/1.8/modules/generated/sklearn.cluster.KMeans.html'),
-        ('scikit-learn developers. “PCA.” <i>scikit-learn 1.8 Documentation</i>.', 'https://scikit-learn.org/1.8/modules/generated/sklearn.decomposition.PCA.html'),
-        ('scikit-learn developers. “Permutation Feature Importance.” <i>scikit-learn 1.8 Documentation</i>.', 'https://scikit-learn.org/1.8/modules/permutation_importance.html'),
-        ('scikit-learn developers. “RandomForestRegressor.” <i>scikit-learn 1.8 Documentation</i>.', 'https://scikit-learn.org/1.8/modules/generated/sklearn.ensemble.RandomForestRegressor.html'),
-        ('scikit-learn developers. “Ridge.” <i>scikit-learn 1.8 Documentation</i>.', 'https://scikit-learn.org/1.8/modules/generated/sklearn.linear_model.Ridge.html'),
-        ('scikit-learn developers. “silhouette_score.” <i>scikit-learn 1.8 Documentation</i>.', 'https://scikit-learn.org/1.8/modules/generated/sklearn.metrics.silhouette_score.html'),
+        ('“Anime Ratings and Clustering Project Assistance.” <i>ChatGPT</i>, OpenAI, 2 Dec. 2026,', 'https://chatgpt.com/'),
+        ('Breiman, Leo. “Random Forests.” <i>Machine Learning</i>, vol. 45, no. 1, 2001, pp. 5–32,', 'https://doi.org/10.1023/A:1010933404324'),
+        ('Open Data Commons. “Database Contents License (DbCL) v1.0.” <i>Open Knowledge Foundation</i>,', 'https://opendatacommons.org/licenses/dbcl/1-0/'),
+        ('Open Data Commons. “Open Database License (ODbL) v1.0.” <i>Open Knowledge Foundation</i>,', 'https://opendatacommons.org/licenses/odbl/1-0/'),
+        ('Sajid. <i>Anime Dataset 2023</i>. Version 5, <i>Kaggle</i>, 28 July 2023,', 'https://www.kaggle.com/datasets/dbdmobile/myanimelist-dataset'),
+        ('Sajid. <i>anime_dataset_generator</i>. <i>GitHub</i>,', 'https://github.com/Sajid030/anime_dataset_generator'),
+        ('scikit-learn developers. “HistGradientBoostingRegressor.” <i>scikit-learn 1.8 Documentation</i>,', 'https://scikit-learn.org/1.8/modules/generated/sklearn.ensemble.HistGradientBoostingRegressor.html'),
+        ('scikit-learn developers. “KMeans.” <i>scikit-learn 1.8 Documentation</i>,', 'https://scikit-learn.org/1.8/modules/generated/sklearn.cluster.KMeans.html'),
+        ('scikit-learn developers. “PCA.” <i>scikit-learn 1.8 Documentation</i>,', 'https://scikit-learn.org/1.8/modules/generated/sklearn.decomposition.PCA.html'),
+        ('scikit-learn developers. “Permutation Feature Importance.” <i>scikit-learn 1.8 Documentation</i>,', 'https://scikit-learn.org/1.8/modules/permutation_importance.html'),
+        ('scikit-learn developers. “RandomForestRegressor.” <i>scikit-learn 1.8 Documentation</i>,', 'https://scikit-learn.org/1.8/modules/generated/sklearn.ensemble.RandomForestRegressor.html'),
+        ('scikit-learn developers. “Ridge.” <i>scikit-learn 1.8 Documentation</i>,', 'https://scikit-learn.org/1.8/modules/generated/sklearn.linear_model.Ridge.html'),
+        ('scikit-learn developers. “silhouette_score.” <i>scikit-learn 1.8 Documentation</i>,', 'https://scikit-learn.org/1.8/modules/generated/sklearn.metrics.silhouette_score.html'),
     ]
     for text,url in references:
         p(f'{text} <link href="{url}" color="#15658a">{url}</link>. Accessed 2 Dec. 2026.',"ref")

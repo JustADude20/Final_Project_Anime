@@ -1,6 +1,8 @@
 # Predicting Anime Ratings and Discovering Similar Anime
 
-**Andres Salazar · Machine Learning Final Project · Fall 2026**
+**Andres Salazar · ITCS 3156-091: Introduction to Machine Learning · Fall 2026**
+
+**Instructor:** Dr. Li Yang · University of North Carolina at Charlotte
 
 An intermediate machine-learning project that predicts the 2023 MyAnimeList aggregate score from anime metadata and separately groups titles by content. It uses a real, pinned public dataset and executed Python results. Source code: [Final_Project_Anime](https://github.com/JustADude20/Final_Project_Anime).
 
@@ -49,6 +51,7 @@ Open `analysis.ipynb` in Jupyter or VS Code. Its saved outputs are from real exe
 | Path | Contents |
 | --- | --- |
 | `analysis.ipynb` | Executed, annotated English walkthrough |
+| `AI_USE.md` | Disclosure of AI contributions, online sources, and execution provenance |
 | `src/run_experiment.py` | Complete data preparation, tuning, regression, clustering, plots |
 | `src/verify_results.py` | Independent checks of exported results |
 | `src/build_report.py` | PDF and Markdown report generator |
@@ -72,4 +75,8 @@ The report builder uses this repository URL by default. If you supply a differen
 
 Dataset: Sajid, *Anime Dataset 2023*, Kaggle, version 5, 28 July 2023. https://www.kaggle.com/datasets/dbdmobile/myanimelist-dataset. The source database and derived record tables retain ODbL 1.0 / DbCL 1.0 attribution; see `data/DATA_LICENSE.md`.
 
-ChatGPT assisted with project design, source verification, Python implementation and execution, visualizations, interpretation, verification, and writing. Reported numbers come from executed code, not invented examples. The student should review and understand the work and follow the course's disclosure requirements. The report includes detailed acknowledgment and MLA-style references.
+The author acknowledges the use of ChatGPT in the preparation or completion of this assignment. ChatGPT was used for brainstorming, public-source research, experiment design, Python code generation and debugging, execution in the assistant's computing environment, visualizations, verification, interpretation, report writing, and citation formatting ("Anime Ratings and Clustering Project Assistance"). The assistance included substantial code and prose generation. The student remains responsible for checking, understanding, and explaining the submitted work.
+
+Reported numbers come from executed code. This is not a claim that the student independently executed the project on a personal computer. The full disclosure is in [AI_USE.md](AI_USE.md); specific source citations and MLA-style Works Cited entries are in the report.
+
+"Anime Ratings and Clustering Project Assistance." *ChatGPT*, OpenAI, 2 Dec. 2026, https://chatgpt.com/. The original model version was not retained; the documentation revision used GPT-6. This title describes multiple requests, and the URL identifies the tool rather than a public conversation transcript.

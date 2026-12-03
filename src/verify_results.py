@@ -1,4 +1,8 @@
-"""Independent checks on exported predictions, counts, selection, and clustering."""
+"""Independent calculations on exported predictions, counts, selection, and clustering.
+
+This checker was also AI-assisted; it is not an independent human audit.
+See ../AI_USE.md for attribution and execution provenance.
+"""
 import json
 from pathlib import Path
 import numpy as np
