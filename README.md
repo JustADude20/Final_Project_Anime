@@ -2,7 +2,7 @@
 
 **Andres Salazar · Machine Learning Final Project · Fall 2026**
 
-An intermediate machine-learning project that predicts the 2023 MyAnimeList aggregate score from anime metadata and separately groups titles by content. It uses a real, pinned public dataset and executed Python results. The public GitHub repository URL still needs to be added before course submission.
+An intermediate machine-learning project that predicts the 2023 MyAnimeList aggregate score from anime metadata and separately groups titles by content. It uses a real, pinned public dataset and executed Python results. Source code: [Final_Project_Anime](https://github.com/JustADude20/Final_Project_Anime).
 
 ## Data and experiment
 
@@ -57,17 +57,16 @@ Open `analysis.ipynb` in Jupyter or VS Code. Its saved outputs are from real exe
 | `data/DATA_LICENSE.md` | Dataset attribution and reuse terms |
 | `results/` | CSV/JSON results and figures |
 | `report/` | PDF, editable Markdown, publication status |
-| `LEEME_ES.md` | Spanish explanation and presentation guide |
 
-## Publication requirement
+## Source code
 
-The course requires a public GitHub link. This archive is ready to put in a repository, but it has not been published. After uploading the project and verifying that the repository is publicly accessible, rebuild the report with the real URL:
+The public repository is [JustADude20/Final_Project_Anime](https://github.com/JustADude20/Final_Project_Anime). The PDF includes this link. To rebuild the report with the same repository URL:
 
 ```bash
-python src/build_report.py --repo-url https://github.com/YOUR_ACCOUNT/YOUR_REPOSITORY
+python src/build_report.py --repo-url https://github.com/JustADude20/Final_Project_Anime
 ```
 
-The builder validates the URL's structure; the owner must check public access. Replace the example with an actual published repository. Do not submit the pending-publication copy as if this requirement were complete.
+The report builder uses this repository URL by default. If you supply a different URL, check its public accessibility before submission.
 
 ## Attribution and AI acknowledgment
 
