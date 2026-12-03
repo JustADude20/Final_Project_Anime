@@ -1,0 +1,16 @@
+anchor_id,anchor,rank,neighbor_id,neighbor,release_year,score,cluster,distance
+21,One Piece,1,31722,Nanatsu no Taizai: Seisen no Shirushi,2016,6.98,3,0.4440968044419618
+21,One Piece,2,31741,Magi: Sinbad no Bouken (TV),2016,7.85,3,0.6253742581229603
+21,One Piece,3,37806,Gunjou no Magmell,2019,6.1,3,0.6764929173792986
+21,One Piece,4,45560,Orient,2022,6.6,3,0.7174295421058076
+21,One Piece,5,51368,Orient: Awajishima Gekitou-hen,2022,7.04,3,0.7174295421058076
+20,Naruto,1,481,Yu☆Gi☆Oh! Duel Monsters,2000,7.48,3,0.04897129313225716
+20,Naruto,2,269,Bleach,2004,7.92,3,0.05072674966309218
+20,Naruto,3,1735,Naruto: Shippuuden,2007,8.26,3,0.12242823283064291
+20,Naruto,4,1482,D.Gray-man,2006,8.02,3,0.15621480429004103
+20,Naruto,5,6702,Fairy Tail,2009,7.57,3,0.1719093164451637
+40748,Jujutsu Kaisen,1,38000,Kimetsu no Yaiba,2019,8.5,3,0.033811853986507004
+40748,Jujutsu Kaisen,2,22199,Akame ga Kill!,2014,7.47,3,0.1469138793967715
+40748,Jujutsu Kaisen,3,44511,Chainsaw Man,2022,8.59,3,0.2045141380303028
+40748,Jujutsu Kaisen,4,47778,Kimetsu no Yaiba: Yuukaku-hen,2021,8.8,3,0.22695111846152954
+40748,Jujutsu Kaisen,5,51019,Kimetsu no Yaiba: Katanakaji no Sato-hen,2023,8.49,3,0.24208960711668942

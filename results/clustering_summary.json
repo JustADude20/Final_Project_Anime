@@ -1,0 +1,41 @@
+{
+  "selected_k": 8,
+  "selected_silhouette": 0.21353635769132862,
+  "selection_rows": 3000,
+  "fit_rows": 13497,
+  "encoded_feature_count": 56,
+  "features": [
+    "log_episodes",
+    "log_duration",
+    "release_year",
+    "Type",
+    "Source",
+    "Rating",
+    "Genres"
+  ],
+  "weights": {
+    "genres_L2_normalized": 1.5,
+    "categorical": 0.5773502691896258,
+    "numeric_clipped_z": 0.34641016151377546
+  },
+  "stability": [
+    {
+      "seed": 1,
+      "adjusted_rand_index": 0.9907342173115198
+    },
+    {
+      "seed": 7,
+      "adjusted_rand_index": 0.9938335482893234
+    },
+    {
+      "seed": 21,
+      "adjusted_rand_index": 0.6440047072643138
+    }
+  ],
+  "pca_explained_variance_ratio": [
+    0.12124297469953008,
+    0.11061491230101204
+  ],
+  "target_used_for_fit_or_selection": false,
+  "neighbor_pool": "scored and dated titles in same assigned cluster; no user histories; same franchise permitted"
+}

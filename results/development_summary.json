@@ -1,0 +1,57 @@
+{
+  "score": {
+    "count": 13497.0,
+    "mean": 6.334462473142179,
+    "std": 0.9364924946017267,
+    "min": 1.85,
+    "25%": 5.67,
+    "50%": 6.34,
+    "75%": 7.03,
+    "max": 9.1
+  },
+  "type_counts": {
+    "TV": 3842,
+    "OVA": 3095,
+    "Movie": 2295,
+    "Special": 1881,
+    "ONA": 1290,
+    "Music": 1093,
+    "Unknown": 1
+  },
+  "numeric_correlations": {
+    "Score": {
+      "Score": 1.0,
+      "log_episodes": 0.337042,
+      "log_duration": 0.435859,
+      "release_year": 0.212553
+    },
+    "log_episodes": {
+      "Score": 0.337042,
+      "log_episodes": 1.0,
+      "log_duration": 0.036251,
+      "release_year": -0.001652
+    },
+    "log_duration": {
+      "Score": 0.435859,
+      "log_episodes": 0.036251,
+      "log_duration": 1.0,
+      "release_year": -0.167205
+    },
+    "release_year": {
+      "Score": 0.212553,
+      "log_episodes": -0.001652,
+      "log_duration": -0.167205,
+      "release_year": 1.0
+    }
+  },
+  "missing_predictors": {
+    "log_episodes": 28,
+    "log_duration": 8,
+    "release_year": 0,
+    "Type": 1,
+    "Source": 1712,
+    "Rating": 71,
+    "Genres": 1377,
+    "Studios": 3102
+  }
+}

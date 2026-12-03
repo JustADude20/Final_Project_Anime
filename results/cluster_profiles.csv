@@ -1,0 +1,9 @@
+cluster,development_n,test_n,top_genres_development,main_type_development,main_type_fraction,median_year_development,median_episodes_development,median_duration_development,mean_score_development
+1,2241,255,Action (85%); Sci-Fi (67%); Adventure (29%); Comedy (14%),TV,0.3739402052655065,2006.0,3.0,24.0,6.495653726015171
+2,1275,168,Hentai (100%); Supernatural (6%); Fantasy (5%); Comedy (4%),OVA,0.96,2008.0,2.0,27.0,6.032298039215687
+3,2188,489,Fantasy (92%); Adventure (55%); Action (40%); Comedy (23%),TV,0.3039305301645338,2008.0,1.0,24.0,6.494716636197441
+4,1377,381,Unknown (100%),Music,0.5671750181554103,2013.0,1.0,4.0,5.706339869281046
+5,873,143,Slice of Life (100%); Comedy (52%); Fantasy (6%); Sci-Fi (5%),TV,0.39060710194730813,2013.0,4.0,9.5,6.389759450171821
+6,2939,403,Comedy (100%); Romance (17%); Ecchi (14%); Action (11%),TV,0.35998638992854715,2010.0,4.0,21.5,6.4243960530792785
+7,2199,330,Drama (66%); Romance (33%); Supernatural (15%); Sports (14%),TV,0.36653024101864484,2007.0,2.0,24.0,6.695688949522511
+8,405,18,Avant Garde (100%); Horror (7%); Comedy (5%); Drama (3%),Movie,0.5975308641975309,2009.0,1.0,4.0,4.930493827160495

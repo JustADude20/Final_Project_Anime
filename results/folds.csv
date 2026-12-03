@@ -1,0 +1,4 @@
+fold,train_end,valid_start,valid_end,train_rows,valid_rows
+1,2010,2011,2013,7320,1846
+2,2013,2014,2016,9166,2160
+3,2016,2017,2019,11326,2171

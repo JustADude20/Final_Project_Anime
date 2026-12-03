@@ -1,0 +1,12 @@
+{
+  "title": "Anime Dataset 2023",
+  "creatorName": "Sajid",
+  "lastUpdated": "2023-07-28T04:29:00.37Z",
+  "licenseName": "Database: Open Database, Contents: Database Contents",
+  "currentVersionNumber": 5,
+  "source_url": "https://www.kaggle.com/datasets/dbdmobile/myanimelist-dataset",
+  "metadata_url": "https://www.kaggle.com/api/v1/datasets/view/dbdmobile/myanimelist-dataset",
+  "download_date": "2026-12-02",
+  "filename": "anime-dataset-2023.csv",
+  "sha256": "60fbcd6772f0bdad1bad1824486a6a87d0df1e69a6323f8d9eca6c8bc7218115"
+}

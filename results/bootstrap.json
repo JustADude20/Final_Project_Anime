@@ -1,0 +1,35 @@
+{
+  "resamples": 2000,
+  "unit": "title",
+  "franchise_dependence_accounted_for": false,
+  "comparisons": [
+    {
+      "other_model": "Training mean",
+      "selected_minus_other_RMSE": -0.22569611444382742,
+      "CI95": [
+        -0.24993730994302524,
+        -0.20053258084807477
+      ]
+    },
+    {
+      "other_model": "Ridge",
+      "selected_minus_other_RMSE": -0.052428025989706195,
+      "CI95": [
+        -0.062986538915119,
+        -0.04183008995867998
+      ]
+    },
+    {
+      "other_model": "Random forest",
+      "selected_minus_other_RMSE": -0.026757061876866994,
+      "CI95": [
+        -0.036770584208927065,
+        -0.017154944891242602
+      ]
+    }
+  ],
+  "selected_RMSE_CI95": [
+    0.639670530363536,
+    0.6873110962784762
+  ]
+}

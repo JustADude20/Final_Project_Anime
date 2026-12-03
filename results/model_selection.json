@@ -1,0 +1,19 @@
+{
+  "selected_model": "Gradient boosting",
+  "selection_metric": "unweighted mean of three release-year CV RMSEs",
+  "chosen_params": {
+    "Training mean": {},
+    "Ridge": {
+      "alpha": 10.0
+    },
+    "Random forest": {
+      "max_depth": null,
+      "min_samples_leaf": 2
+    },
+    "Gradient boosting": {
+      "l2_regularization": 10.0,
+      "max_leaf_nodes": 31
+    }
+  },
+  "test_used_for_selection": false
+}
