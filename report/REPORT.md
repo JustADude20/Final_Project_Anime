@@ -8,8 +8,6 @@ Machine Learning Final Project · Fall 2026 · 2 December 2026
 
 This project studies whether anime metadata can estimate community ratings and reveal groups of similar titles. A verified 2023 catalog provides 15,684 scored titles with usable release years and eight source predictors. Three release-year validation folds compare Ridge regression, random forests, and histogram gradient boosting with a training-mean baseline. On 2,187 held-out titles released in 2020–2023, gradient boosting achieves MAE 0.514, RMSE 0.662, and R-squared 0.351. Its RMSE is 25.4% lower than the baseline. A separate content analysis selects eight K-means clusters, but a silhouette of 0.214 and sensitivity to initialization limit their interpretation. The study evaluates historical snapshot ratings, not a verified pre-release forecasting system or a personalized recommender.
 
-Review copy: the public GitHub repository link remains to be added before submission.
-
 ## 1. Introduction and Data
 
 Anime is a useful setting for comparing prediction and similarity: two titles can share genres and format yet receive very different audience ratings. The primary question is how much of an aggregate rating can be predicted from catalog metadata. A secondary question asks whether the same catalog can be organized into interpretable content groups, with examples around One Piece, Naruto, and Jujutsu Kaisen.
@@ -255,7 +253,6 @@ The executed environment uses Python 3.12.16, NumPy 2.3.5, pandas 2.2.3, scikit-
 | src/verify_results.py | Recalculate metrics independently; check sample accounting, split isolation, model selection, and cluster outputs. |
 | data/ | Original catalog, source provenance, checksum, and database attribution. |
 | results/ | Fold scores, predictions, errors, permutation importance, bootstrap summary, cluster tables, and figures. |
-| LEEME_ES.md | Spanish guide to running and explaining the project. |
 
 Table 11. The archive can be extracted and run without an external project folder.
 
@@ -263,7 +260,7 @@ Verification passed 35 independent checks. The notebook also refits the selected
 
 ### 11.1 Source code
 
-Public GitHub link: pending publication. The complete source is supplied in the companion project archive. A local archive does not satisfy the course's public-link requirement. After publishing the files to an accessible repository, rebuild the report with its real URL using the --repo-url option. No repository has been claimed or fabricated.
+Source code and reproducible experiment files: https://github.com/JustADude20/Final_Project_Anime.
 
 ### 11.2 Acknowledgment of online and AI assistance
 
